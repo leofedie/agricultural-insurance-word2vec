@@ -1,10 +1,10 @@
 # Agricultural insurance search in Spain
 
-**PySpark · Word2Vec · Spanish-language retrieval · v0.1.0**
+**PySpark · Word2Vec · Spanish-language retrieval**
 
 How far down a list of search results should an agricultural risk analyst read? On a question about weather and cereal production, the first ten results were all useful. Only seven of the next forty met the same criterion.
 
-[Explore the executed notebook](notebooks/agricultural_insurance.ipynb) · [Review the weather results](results/weather_top50.csv) · [Review the insurance results](results/insurance_top50.csv)
+[ROI for AI (PDF)](reports/ROI_for_AI.pdf) · [Colab notebook](notebooks/agricultural_insurance.ipynb) · [HTML with outputs](reports/agricultural_insurance.html) · [Review the weather results](results/weather_top50.csv) · [Review the insurance results](results/insurance_top50.csv)
 
 ## What the search can answer
 
@@ -32,11 +32,17 @@ A third query tested hail in Almería greenhouses. None of the first ten bodies 
 3. A Unicode tokenizer preserves Spanish accents. After Spanish stopword removal, the 1,344,181 remaining tokens support a 14,302-word vocabulary. Spark fits 100-dimensional Word2Vec vectors with a minimum frequency of five.
 4. The same transformers process queries and articles. Cosine similarity ranks all eligible articles, with ID as the tie breaker. The ranking and evaluation code brings the small vector matrix and the review tables to the driver.
 
+## Saved outputs
+
+The notebook and HTML preserve the results of a Google Colab run with Python 3.13.18 and Spark 4.0.4. The two top-50 CSV files use the five-decimal cosine scores displayed in Colab. The original local run returned the same 100 ranked entries in the same order, with small differences in cosine scores. Both runs produced the same precision values.
+
+The [hail check](results/local_check.csv) retains all ten rows from the local run. The notebook shows the first five rows from Colab and counts hail mentions across all ten. Both runs found zero matches for the checked terms.
+
 ## Run the project
 
-**Google Colab.** Download the repository ZIP from GitHub. Upload the notebook from the extracted `notebooks` directory to [Colab](https://colab.research.google.com/), choose a fresh CPU runtime and run all cells. When prompted, select the original ZIP. Colab reads just two data files. No API key, remote model or Drive mount is needed.
+**Google Colab.** Download the repository ZIP from GitHub. Upload the notebook from the extracted `notebooks` directory to [Colab](https://colab.research.google.com/), choose a fresh CPU runtime and run all cells. In the first cell, select both `data/agriculture.csv.gz` and `data/judgments.csv` from the extracted folder at the same time. Keep the article file compressed. The notebook checks the article file before training and uses the judgments only for evaluation. No API key, remote model or Drive mount is needed.
 
-**Local.** The reference run used Python 3.12 and Java 21. With Java available on your path, start in the repository root.
+**Local.** The local verification run used Python 3.12 and Java 21. With Java available on your path, start in the repository root.
 
 ```bash
 python -m pip install -r requirements.txt
