@@ -1,0 +1,5 @@
+task,cutoff,judged,relevant,precision
+insurance,10,10,10,1.0
+insurance,50,50,50,1.0
+weather,10,10,10,1.0
+weather,50,50,17,0.34

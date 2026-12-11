@@ -1,0 +1,55 @@
+Data sources and reuse
+======================
+
+Información obtenida del Portal de la Junta de Andalucía.
+Junta de Andalucía, Noticias de la Junta de Andalucía
+https://www.juntadeandalucia.es/datosabiertos/portal/dataset/noticias-de-la-junta-de-andalucia
+News API specification
+https://datos.juntadeandalucia.es/api/v0/news/openapi.json
+
+Junta de Castilla y León, Notas de prensa
+https://datos.gob.es/es/catalogo/a07002862-notas-de-prensa
+CSV (historical)
+https://datosabiertos.jcyl.es/web/jcyl/risp/es/sector-publico/notas-prensa/1285018311044-1.csv
+CSV (current)
+https://datosabiertos.jcyl.es/web/jcyl/risp/es/sector-publico/notas-prensa/1285018311044-2.csv
+
+Both collections are licensed under Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+The publishers retain their rights in the underlying material. The selection, cleaning,
+modelling and AI-assisted annotations are independent work for an educational exercise.
+Neither publisher has reviewed or endorsed this analysis.
+
+Snapshot and changes
+--------------------
+The collection was made on 11 December 2026. The date filter is inclusive.
+Andalucía contributed 1,987 rows returned by eight subject searches. Topics and
+counts before overlap removal were Seguros agrarios (18), Agricultura (798),
+Producción agrícola (234), Agricultura y Cambio Climático (15), Prevención de
+inundaciones y gestión de la sequía (5), Regadíos e infraestructuras agrarias (59),
+Agricultura y ganadería (852) and Recuperación por desastres naturales (6).
+The Castilla y León files contributed 2,160 rows whose issuing department contains
+'Agricultura'. The live feeds can change. Use the frozen CSV to reproduce the results.
+The optional collection script retrieves both source collections from public servers.
+It is independent of the notebook. The inputs come solely from the two named open-data catalogues.
+
+Text extraction removes HTML layout, scripts, embedded media, soft hyphens and
+extra whitespace. Article text is in Spanish, without translation or generated filler.
+The analysis uses the article body. Photographs, external files, links embedded in
+the prose and associated tables of metadata are excluded. Source links are retained.
+Deduplication and the 80-word filter are left to the notebook so that all changes to
+the input row count are visible.
+
+Data dictionary for data/agriculture.csv.gz (after decompression)
+----------------------------------------
+article_id          AN- plus the original news ID, or CL- plus the integer in the article URL.
+                    Some historic CL IDs are rounded in the source ID column.
+title               Original headline, plain text.
+body                Plain text from the body field, with accents and punctuation.
+publication_date    YYYY-MM-DD from the publisher's publication field.
+source              Original public body.
+url                 Original article URL, made absolute when necessary.
+collection          Andalusian topic or Castilla y León issuing department.
+UTF-8. Comma-separated. A double quote inside a quoted field is escaped by doubling it.
+SHA-256 of the input CSV
+dd435633a8f1209ad8b03e0bb475bab539c0b626c9484e9ea64d93e44f2ddc9d
